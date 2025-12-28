@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Share Location</title>
+  <meta charset="utf-8">
+</head>
+<body>
+  <h2>Location Sharing</h2>
+  <p>Click the button below to share your current location.</p>
+
+  <button onclick="getLocation()">Share Location</button>
+
+  <p id="output"></p>
+
+  <script>
+    function getLocation() {
+      if (!navigator.geolocation) {
+        document.getElementById("output").innerText =
+          "Geolocation is not supported.";
+        return;
+      }
+
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          const lat = position.coords.latitude;
+          const lon = position.coords.longitude;
+
+          document.getElementById("output").innerHTML =
+            `Location received:<br>
+             Latitude: ${lat}<br>
+             Longitude: ${lon}<br>
+             <a href="https://maps.google.com/?q=${lat},${lon}" target="_blank">
+               View on Google Maps
+             </a>`;
+        },
+        () => {
+          document.getElementById("output").innerText =
+            "Location permission denied.";
+        }
+      );
+    }
+  </script>
+</body>
+</html>
